@@ -21,7 +21,7 @@
 local module = {}
 
 module.Info = { -- Info does NOT contain roles/subroles.
-	Mode = "Roles",
+	Categories = { "Roles" },
 	Description = "Base roles for the Finster Roleplay System",
 }
 

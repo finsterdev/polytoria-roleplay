@@ -13,6 +13,7 @@ Finster nor contributors are responsible for any actions made by custom installe
 
 # Contact
 Discord: https://discord.gg/f3JpB5QPs8
+
 Discord is the only official support / contributors channel for this system.
 
 # Contributing

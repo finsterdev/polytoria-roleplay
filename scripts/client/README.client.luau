@@ -22,4 +22,6 @@
 	forbidden. Forks, modifications or repro-
 	ductions of this system must maintain
 	these same copyright terms.
+	
+	Check your file browser for the full, extended README.md and LICENSE files.
 ]]

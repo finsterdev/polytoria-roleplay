@@ -21,6 +21,7 @@
 local module = {}
 
 module.Template = {
+	Version = "Alpha",
 	Role = {
 		-- When a new player joins, these will be changed to the default role configured in SystemConfig
 		Group = "RolesBase",
@@ -29,6 +30,7 @@ module.Template = {
 	},
 	Character = {
 		Name = "",
+		Description = [[]],
 	},
 }
 

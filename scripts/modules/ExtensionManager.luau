@@ -20,7 +20,7 @@
 local module = {}
 
 local config = require(script.Parent.SystemConfig)
-function _process()
+function _process(IncludeType: boolean)
 	local container = script.Parent.Extensions
 	local approved = {}
 	for i, v in config.Extensions do
@@ -30,7 +30,19 @@ function _process()
 		elseif not v then
 			target:Destroy()
 		else
-			table.insert(approved, (#approved + 1), i)
+			if IncludeType then
+				local t = require(target)
+				local cat = t.Info.Categories
+				if not cat then
+					print(`Module {i} was found but did not provide categories. It has been deleted.`)
+					target:Destroy()
+					continue
+				else
+					approved[i] = cat
+				end
+			else
+				approved[i] = i
+			end
 		end
 	end
 	return approved
@@ -55,12 +67,18 @@ end
 	
 ]]
 function module.GetRoles(target: Player | string, group: string)
-	local extensions = _process()
+	local extensions = _process(true)
 	local able = {}
 
 	for ExtName, ExtObj in extensions do
 		local obj = require(ExtObj)
-		if obj.Info.Mode ~= "Roles" then
+		local hasRoles = false
+		for i, v in obj.Info.Categories do
+			if v == "Roles" then
+				hasRoles = true
+			end
+		end
+		if not hasRoles then
 			continue
 		elseif ExtName ~= group and group ~= "All" then
 			continue
@@ -120,6 +138,25 @@ function module.GetRoles(target: Player | string, group: string)
 	return able
 end
 
-function module.CompileUI() end
+function _compileUI()
+	local extensions = _process(true)
+	local container = script.Parent.Extensions
+
+	local ServerUICopy = Hidden.FinsterRP.ClientResources:FindChild("UI")
+	local ExtCont = ServerUICopy.Scripts
+
+	for i, v in extensions do
+		if table.find(extensions[i], "UI") then
+			local originalUI = container:FindChild(i):FindChild("UIOperator") -- Main UI script
+			if not originalUI then
+				continue
+			end
+			local cloneUI = originalUI:Clone(ExtCont)
+			cloneUI.Enabled = false
+		else
+			continue
+		end
+	end
+end
 
 return module
