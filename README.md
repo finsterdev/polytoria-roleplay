@@ -1,3 +1,5 @@
+<img src="images/aiorp-banner.svg" width="100%">
+
 # Finster Roleplay
 Welcome
 
@@ -18,6 +20,9 @@ Discord is the only official support / contributors channel for this system.
 
 # Contributing
 Since Polytoria does not support live editing for its worlds, editing in-game instances specifically is difficult. It is advised that this is discussed before any changes are made.
+
+## System Infastructure
+Any changes to the base system infastructure such as the ExtensionManager must be approved beforehand. It is advised you join the discord to discuss what changes will be made and in what way before they are implemeneted.
 
 # Requirements
 This system is exclusively designed for Polytoria 2.0 APIs, engine, and other systems. Polytoria 1.0, and forks are not gauranteed to work and are not officially supported
