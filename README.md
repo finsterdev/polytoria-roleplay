@@ -7,6 +7,9 @@ This is a new free and open-source system developed by Finsterhorizon / Finster 
 
 Don't have the time to invest in development? Rely on this system to do it for you.
 
+# Setup
+Documentation for setup is available [here](https://github.com/finsterdev/polytoria-roleplay/wiki)
+
 ## Extensions
 This system supports custom extensions implemented with Luau. Extensions is how the entire system runs.
 
