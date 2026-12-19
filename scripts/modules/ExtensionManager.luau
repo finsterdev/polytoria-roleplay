@@ -22,24 +22,23 @@ local module = {}
 local config = require(script.Parent.SystemConfig)
 function _process(IncludeType: boolean)
 	local container = script.Parent.Extensions
-	local approved = {}
+	local approved = {} -- blank table to list extensions
 	for i, v in config.Extensions do
 		local target = container:FindChild(i)
 		if not target then
 			warn(`[FRP]: A specified extension could not be found: {i}`)
 		elseif not v then
-			target:Destroy()
+			target:Destroy() -- destroy extension if disabled
 		else
+			local t = require(target)
+			local cat = t.Info.Categories
+
+			if not t.Info or not cat then
+				target:Destroy() -- Delete the module if it does not provide required information.
+				print(`Module {i} was found but did not provide categories. It has been deleted.`)
+			end
 			if IncludeType then
-				local t = require(target)
-				local cat = t.Info.Categories
-				if not cat then
-					print(`Module {i} was found but did not provide categories. It has been deleted.`)
-					target:Destroy()
-					continue
-				else
-					approved[i] = cat
-				end
+				approved[i] = cat
 			else
 				approved[i] = i
 			end
@@ -47,7 +46,6 @@ function _process(IncludeType: boolean)
 	end
 	return approved
 end
-
 --[[
 	
 	GetRoles
@@ -158,5 +156,6 @@ function _compileUI()
 		end
 	end
 end
+_compileUI()
 
 return module

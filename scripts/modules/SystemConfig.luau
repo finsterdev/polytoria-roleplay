@@ -39,20 +39,11 @@ module.Settings = {
 	},
 	core = {
 		--[[
-			
-			resetInterval is how many minutes the system will be active until
-			firing a complete system reset to all scripts and clients.
-			Ideally you should keep this high, as this will be rarely needed.
-			
-		]]
-		resetInterval = 120,
-		--[[
 			Players set as Admins are different from Staff in roles. They will
 			be able to access any/all roles, and will be given access to the
 			admin panel to manage all players and the system
 		]]
 		Admins = {},
-		AllowManualReloads = false, -- Allow admins to manually reload the system. (Not recommended)
 	},
 }
 
