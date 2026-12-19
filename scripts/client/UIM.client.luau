@@ -46,22 +46,22 @@ function toggleUI()
 		print("Tweening!")
 		window.Visible = true
 		local tween = Tween.NewTween()
-		tween:SetDirection(Enums.TweenDirection.OutIn)
-		tween:SetTrans(Enums.TweenTransition.Circ)
-		tween:TweenVector2(window.PositionRelative, windowConfig.OpenPos, 1, function()
-			window.PositionRelative = windowConfig.OpenPos
+		tween:SetDirection(Enums.TweenDirection.InOut)
+		tween:SetTrans(Enums.TweenTransition.Linear)
+		tween:TweenVector2(window.PositionRelative, windowConfig.OpenPos, 0.5, function(vec2)
+			window.PositionRelative = vec2
 		end)
 		print("Tweened!")
 	else
-		active = false
 		print("Tweening!")
-		local tween = Tween.NewTween()
-		tween:SetDirection(Enums.TweenDirection.InOut)
-		tween:SetTrans(Enums.TweenTransition.Circ)
-		tween:TweenVector2(window.PositionRelative, windowConfig.ClosedPos, 1, function()
-			window.PositionRelative = windowConfig.ClosedPos
+		local tween2 = Tween.NewTween()
+		tween2:SetDirection(Enums.TweenDirection.InOut)
+		tween2:SetTrans(Enums.TweenTransition.Linear)
+		print(tostring(windowConfig.ClosedPos))
+		tween2:TweenVector2(window.PositionRelative, windowConfig.ClosedPos, 0.5, function(vec2)
+			window.PositionRelative = vec2
 		end)
-		window.Visible = false
+		active = false
 		print("Tweened!")
 	end
 end
