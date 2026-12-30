@@ -10,12 +10,6 @@ Don't have the time to invest in development? Rely on this system to do it for y
 # Setup
 Documentation for setup is available [here](https://github.com/finsterdev/polytoria-roleplay/wiki)
 
-## Extensions
-This system supports custom extensions implemented with Luau. Extensions is how the entire system runs.
-
-Base extensions provided by default will be explicitly labelled and can be disabled, modified, or removed if you so wish.
-Finster nor contributors are responsible for any actions made by custom installed extensions.
-
 # Contact
 Discord: https://discord.gg/f3JpB5QPs8
 
