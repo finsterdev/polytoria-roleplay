@@ -33,18 +33,24 @@ module.Extensions = {
 	-- Enter exact extension names to register here.
 }
 
+module.Defaults = {
+	Role = {
+		Group = "RolesBase", -- Setsof roles
+		Register = "Command", -- Group of roles
+		Subrole = "Captain", -- Specific role
+	},
+}
+
 module.Settings = {
 	tools = {
 		enabled = true, -- Disable if you want to disable tools across ALL systems
 	},
-	core = {
-		--[[
+	--[[
 			Players set as Admins are different from Staff in roles. They will
 			be able to access any/all roles, and will be given access to the
 			admin panel to manage all players and the system
 		]]
-		Admins = {},
-	},
+	Admins = {},
 }
 
 return module
